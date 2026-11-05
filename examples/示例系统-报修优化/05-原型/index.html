@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>报修管理 · 原型（虚构示例）</title>
+<style>
+:root{--color-primary:#409EFF;--color-primary-hover:#66B1FF;--color-primary-active:#337ECC;--color-text-primary:#303133;--color-text-regular:#606266;--color-text-secondary:#909399;--color-text-placeholder:#C0C4CC;--color-border:#DCDFE6;--color-divider:#EBEEF5;--color-bg-page:#F5F7FA;--color-bg-content:#FFFFFF;--color-primary-light:#ECF5FF;--color-warning:#E6A23C;--color-danger:#F56C6C;--color-success:#67C23A;--radius:4px;--ctrl-h:32px;--header-h:48px;--nav-w:200px;--gap:24px}
+*{box-sizing:border-box}body{margin:0;font:14px/22px "PingFang SC","Microsoft YaHei",sans-serif;color:var(--color-text-regular);background:var(--color-bg-page)}
+header{height:var(--header-h);background:var(--color-bg-content);border-bottom:1px solid var(--color-divider);display:flex;align-items:center;padding:0 var(--gap);gap:12px;color:var(--color-text-primary);font-weight:600}
+header .crumb{font-weight:400;color:var(--color-text-secondary);font-size:12px}
+.layout{display:flex;min-height:calc(100vh - var(--header-h))}
+nav{width:var(--nav-w);background:var(--color-bg-content);border-right:1px solid var(--color-divider);padding:8px 0}
+nav a{display:block;padding:10px 24px;color:var(--color-text-regular);text-decoration:none;cursor:pointer}
+nav a.active{background:var(--color-primary-light);color:var(--color-primary);border-right:3px solid var(--color-primary)}
+main{flex:1;padding:var(--gap);min-width:0}
+.page{display:none;background:var(--color-bg-content);border-radius:var(--radius);padding:var(--gap)}.page.active{display:block}
+h2{font-size:24px;line-height:32px;color:var(--color-text-primary);margin:0 0 16px}
+.sec{font-size:16px;line-height:24px;font-weight:600;color:var(--color-text-primary);border-left:3px solid var(--color-primary);padding-left:8px;margin:0 0 16px}
+.query{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px 24px;margin-bottom:16px}
+label{display:block;margin-bottom:8px}input,select{height:var(--ctrl-h);border:1px solid var(--color-border);border-radius:var(--radius);padding:0 12px;width:100%;color:var(--color-text-primary)}
+input:focus,select:focus{outline:none;border-color:var(--color-primary)}
+.btn{height:var(--ctrl-h);padding:0 16px;border-radius:var(--radius);border:1px solid var(--color-border);background:var(--color-bg-content);cursor:pointer;color:var(--color-text-regular)}
+.btn+.btn{margin-left:12px}.btn.primary{background:var(--color-primary);border-color:var(--color-primary);color:#fff}.btn.primary:hover{background:var(--color-primary-hover)}.btn:disabled{background:var(--color-bg-page);color:var(--color-text-placeholder);cursor:not-allowed}
+.toolbar{margin:16px 0}
+table{width:100%;border-collapse:collapse}th{background:var(--color-bg-page);height:40px;text-align:left;padding:0 12px;color:var(--color-text-primary);font-weight:600}td{height:48px;padding:0 12px;border-bottom:1px solid var(--color-divider)}
+.link{color:var(--color-primary);cursor:pointer}.empty{text-align:center;color:var(--color-text-secondary);padding:32px}
+.pager{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;align-items:center;color:var(--color-text-secondary)}
+.mask{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);align-items:center;justify-content:center}.mask.open{display:flex}
+.modal{background:var(--color-bg-content);border-radius:var(--radius);width:min(720px,calc(100vw - 48px));max-height:85vh;display:flex;flex-direction:column}
+.modal.small{width:min(420px,calc(100vw - 48px))}
+.modal .hd{padding:16px 24px;font-size:18px;line-height:26px;color:var(--color-text-primary);display:flex;justify-content:space-between;border-bottom:1px solid var(--color-divider)}
+.modal .bd{padding:24px;overflow:auto}.modal .ft{padding:12px 24px;border-top:1px solid var(--color-divider);text-align:right}
+.req::before{content:"*";color:var(--color-danger);margin-right:4px}.err{color:var(--color-danger);font-size:12px;line-height:18px;min-height:18px}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--color-text-primary);color:#fff;padding:8px 16px;border-radius:var(--radius);display:none}
+.demo{position:fixed;right:16px;bottom:16px;background:#FFF8E6;border:1px dashed var(--color-warning);padding:8px 12px;border-radius:var(--radius);font-size:12px}
+.demo select{height:24px;width:auto}
+details.notes{margin-top:24px;color:var(--color-text-secondary);font-size:12px}
+</style>
+</head>
+<body>
+<header>示例系统<span class="crumb">运营平台 → 示例系统 → 报修管理 → 报修列表</span></header>
+<div class="layout">
+<nav id="nav"><a data-go="list" class="active">报修列表</a><a data-go="detail">报修详情</a></nav>
+<main>
+<section class="page active" data-page="list">
+  <h2>报修列表</h2>
+  <div class="query">
+    <div><label>编号</label><input id="q-no" placeholder="请输入"></div>
+    <div><label>状态</label><select id="q-status"><option value="">请选择</option><option>待派单</option><option>派单失败</option><option>处理中</option><option>已完成</option></select></div>
+  </div>
+  <button class="btn primary" id="btn-search">查询</button><button class="btn" id="btn-reset">重置</button>
+  <div class="toolbar"></div>
+  <table><thead><tr><th>编号</th><th>报修内容</th><th>状态</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="pager" id="pager"></div>
+  <details class="notes"><summary>原型说明（演示）</summary><ul><li>本次变化：新增“补派”（红框）、状态新增“派单失败”、删除“派单”</li><li>演示参数：数据为虚构演示数据</li><li>未决项：补派的操作角色 待确认-决策</li></ul></details>
+</section>
+<section class="page" data-page="detail">
+  <h2>报修详情</h2>
+  <div class="sec">基础信息</div>
+  <div id="detail-body" class="query"></div>
+  <button class="btn" data-go="list">返回</button>
+</section>
+</main>
+</div>
+<div class="mask" data-modal="create"><div class="modal">
+  <div class="hd">补派<span class="link" data-close>✕</span></div>
+  <div class="bd"><label class="req">维修组</label><select id="f-name"><option value="">请选择</option><option>维修一组</option><option>维修二组</option></select><div class="err" id="f-name-err"></div></div>
+  <div class="ft"><button class="btn" data-close>取消</button><button class="btn primary" id="btn-submit">提交</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<div class="demo">演示状态：<select id="demo-state"><option value="normal">有数据</option><option value="empty">空数据</option><option value="loading">加载中</option><option value="error">加载失败</option></select></div>
+<script>
+// 演示数据：仅用于原型展示，不代表生产规则
+const DEMO_DATA=[{no:'D0001',name:'会议室空调不制冷',status:'处理中'},{no:'D0002',name:'三楼走廊灯不亮',status:'派单失败'},{no:'D0003',name:'打印机卡纸',status:'已完成'}];
+let data=[...DEMO_DATA],state='normal';
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+function go(p){$$('.page').forEach(e=>e.classList.toggle('active',e.dataset.page===p));$$('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.go===p));}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1500);}
+function render(){const tb=$('#rows');$('#pager').textContent='';
+  if(state==='loading'){tb.innerHTML='<tr><td colspan="4" class="empty">加载中…</td></tr>';return;}
+  if(state==='error'){tb.innerHTML='<tr><td colspan="4" class="empty">加载失败，<span class="link" onclick="setState(\'normal\')">重试</span></td></tr>';return;}
+  const no=$('#q-no').value.trim(),st=$('#q-status').value;
+  const list=state==='empty'?[]:data.filter(r=>(!no||r.no===no)&&(!st||r.status===st));
+  tb.innerHTML=list.length?list.map(r=>`<tr><td><span class="link" data-detail="${r.no}">${r.no}</span></td><td>${r.name}</td><td>${r.status}</td><td><span class="link" data-detail="${r.no}">查看</span>${r.status==='派单失败'?' <span class="link" style="color:var(--color-danger);outline:1px solid var(--color-danger);padding:0 4px" data-open="create">补派</span>':''}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">暂无数据</td></tr>';
+  $('#pager').textContent=`共 ${list.length} 条（演示）`;}
+function setState(s){state=s;$('#demo-state').value=s;render();}
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.dataset.go)go(t.dataset.go);
+  if(t.dataset.open)$(`.mask[data-modal="${t.dataset.open}"]`).classList.add('open');
+  if(t.hasAttribute('data-close'))t.closest('.mask').classList.remove('open');
+  if(t.dataset.detail){const r=data.find(x=>x.no===t.dataset.detail);$('#detail-body').innerHTML=Object.entries({编号:r.no,报修内容:r.name,状态:r.status}).map(([k,v])=>`<div><label>${k}</label><div style="color:var(--color-text-primary)">${v}</div></div>`).join('');go('detail');}});
+$('#btn-search').onclick=render;$('#btn-reset').onclick=()=>{$('#q-no').value='';$('#q-status').value='';render();};
+$('#btn-submit').onclick=()=>{const v=$('#f-name').value.trim();if(!v){$('#f-name-err').textContent='该信息不可为空';return;}
+  $('#f-name-err').textContent='';const r=data.find(x=>x.status==='派单失败');if(r)r.status='处理中';$('#f-name').value='';$('.mask.open').classList.remove('open');toast('提交成功（演示）');render();};
+$('#demo-state').onchange=e=>setState(e.target.value);
+render();
+</script>
+</body>
+</html>
