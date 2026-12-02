@@ -1,0 +1,4 @@
+interface:
+  display_name: "B 端方法论"
+  short_description: "按需读取字节、阿里、腾讯方法论，只辅助分析"
+  default_prompt: "使用 $b2b-methodologies：沿用公共规则中的统一流程、启动卡和当前步骤，只选必要的参考；规则格式不进入 PRD。"

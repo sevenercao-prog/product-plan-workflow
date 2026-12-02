@@ -1,7 +1,7 @@
 {
   "name": "product-plan-workflow",
   "private": true,
-  "description": "面向 B 端产品经理的 AI 协作工作流：从业务调研到 HTML 原型与 PRD，每步一份 Markdown。",
+  "description": "面向 B 端产品经理的 AI 协作工作流：启动卡到 PRD 的统一 0—6 步，一份项目文档。",
   "type": "module",
   "license": "MIT",
   "author": "毛友友",

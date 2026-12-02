@@ -51,9 +51,9 @@ details.notes{margin-top:24px;color:var(--color-text-secondary);font-size:12px}
   </div>
   <button class="btn primary" id="btn-search">查询</button><button class="btn" id="btn-reset">重置</button>
   <div class="toolbar"></div>
-  <table><thead><tr><th>编号</th><th>报修内容</th><th>状态</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table>
+  <table><thead><tr><th>编号</th><th>报修内容</th><th>状态</th><th>派单方式</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table>
   <div class="pager" id="pager"></div>
-  <details class="notes"><summary>原型说明（演示）</summary><ul><li>本次变化：新增“补派”（红框）、状态新增“派单失败”、删除“派单”</li><li>演示参数：数据为虚构演示数据</li><li>未决项：补派的操作角色 待确认-决策</li></ul></details>
+  <details class="notes"><summary>原型说明（演示）</summary><ul><li>本次变化：新增“补派”（红框）、状态新增“派单失败”、新增“派单方式”列、删除“派单”</li><li>演示参数：数据为虚构演示数据</li><li>未决项：补派的操作角色 待确认-决策</li></ul></details>
 </section>
 <section class="page" data-page="detail">
   <h2>报修详情</h2>
@@ -72,27 +72,27 @@ details.notes{margin-top:24px;color:var(--color-text-secondary);font-size:12px}
 <div class="demo">演示状态：<select id="demo-state"><option value="normal">有数据</option><option value="empty">空数据</option><option value="loading">加载中</option><option value="error">加载失败</option></select></div>
 <script>
 // 演示数据：仅用于原型展示，不代表生产规则
-const DEMO_DATA=[{no:'D0001',name:'会议室空调不制冷',status:'处理中'},{no:'D0002',name:'三楼走廊灯不亮',status:'派单失败'},{no:'D0003',name:'打印机卡纸',status:'已完成'}];
+const DEMO_DATA=[{no:'D0001',name:'会议室空调不制冷',status:'处理中',mode:'自动'},{no:'D0002',name:'三楼走廊灯不亮',status:'派单失败',mode:'—'},{no:'D0003',name:'打印机卡纸',status:'已完成',mode:'自动'}];
 let data=[...DEMO_DATA],state='normal';
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 function go(p){$$('.page').forEach(e=>e.classList.toggle('active',e.dataset.page===p));$$('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.go===p));}
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1500);}
 function render(){const tb=$('#rows');$('#pager').textContent='';
-  if(state==='loading'){tb.innerHTML='<tr><td colspan="4" class="empty">加载中…</td></tr>';return;}
-  if(state==='error'){tb.innerHTML='<tr><td colspan="4" class="empty">加载失败，<span class="link" onclick="setState(\'normal\')">重试</span></td></tr>';return;}
+  if(state==='loading'){tb.innerHTML='<tr><td colspan="5" class="empty">加载中…</td></tr>';return;}
+  if(state==='error'){tb.innerHTML='<tr><td colspan="5" class="empty">加载失败，<span class="link" onclick="setState(\'normal\')">重试</span></td></tr>';return;}
   const no=$('#q-no').value.trim(),st=$('#q-status').value;
   const list=state==='empty'?[]:data.filter(r=>(!no||r.no===no)&&(!st||r.status===st));
-  tb.innerHTML=list.length?list.map(r=>`<tr><td><span class="link" data-detail="${r.no}">${r.no}</span></td><td>${r.name}</td><td>${r.status}</td><td><span class="link" data-detail="${r.no}">查看</span>${r.status==='派单失败'?' <span class="link" style="color:var(--color-danger);outline:1px solid var(--color-danger);padding:0 4px" data-open="create">补派</span>':''}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">暂无数据</td></tr>';
+  tb.innerHTML=list.length?list.map(r=>`<tr><td><span class="link" data-detail="${r.no}">${r.no}</span></td><td>${r.name}</td><td>${r.status}</td><td${r.mode==='自动'||r.mode==='补派'?' style="outline:1px solid var(--color-danger)"':''}>${r.mode}</td><td><span class="link" data-detail="${r.no}">查看</span>${r.status==='派单失败'?' <span class="link" style="color:var(--color-danger);outline:1px solid var(--color-danger);padding:0 4px" data-open="create">补派</span>':''}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">暂无数据</td></tr>';
   $('#pager').textContent=`共 ${list.length} 条（演示）`;}
 function setState(s){state=s;$('#demo-state').value=s;render();}
 document.addEventListener('click',e=>{const t=e.target;
   if(t.dataset.go)go(t.dataset.go);
   if(t.dataset.open)$(`.mask[data-modal="${t.dataset.open}"]`).classList.add('open');
   if(t.hasAttribute('data-close'))t.closest('.mask').classList.remove('open');
-  if(t.dataset.detail){const r=data.find(x=>x.no===t.dataset.detail);$('#detail-body').innerHTML=Object.entries({编号:r.no,报修内容:r.name,状态:r.status}).map(([k,v])=>`<div><label>${k}</label><div style="color:var(--color-text-primary)">${v}</div></div>`).join('');go('detail');}});
+  if(t.dataset.detail){const r=data.find(x=>x.no===t.dataset.detail);$('#detail-body').innerHTML=Object.entries({编号:r.no,报修内容:r.name,状态:r.status,派单方式:r.mode}).map(([k,v])=>`<div><label>${k}</label><div style="color:var(--color-text-primary)">${v}</div></div>`).join('');go('detail');}});
 $('#btn-search').onclick=render;$('#btn-reset').onclick=()=>{$('#q-no').value='';$('#q-status').value='';render();};
 $('#btn-submit').onclick=()=>{const v=$('#f-name').value.trim();if(!v){$('#f-name-err').textContent='该信息不可为空';return;}
-  $('#f-name-err').textContent='';const r=data.find(x=>x.status==='派单失败');if(r)r.status='处理中';$('#f-name').value='';$('.mask.open').classList.remove('open');toast('提交成功（演示）');render();};
+  $('#f-name-err').textContent='';const r=data.find(x=>x.status==='派单失败');if(r){r.status='处理中';r.mode='补派';}$('#f-name').value='';$('.mask.open').classList.remove('open');toast('提交成功（演示）');render();};
 $('#demo-state').onchange=e=>setState(e.target.value);
 render();
 </script>

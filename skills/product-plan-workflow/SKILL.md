@@ -1,21 +1,20 @@
 ---
 name: product-plan-workflow
-description: 产品方案工作流总入口。用户带来任何产品需求任务时先用：确认简单/复杂、0-1/存量优化，按阶段路由到 research / define-scope / design-system-framework / design-initial-plan / build-prototype / write-prd，或独立的 write-training-manual。
+description: 产品方案工作流 3.0 的入口。新项目先填启动卡（背景、目标、涉及系统、系统现状、项目文档），再按统一流程推进调研、范围、系统框架、初版方案、原型、PRD；也支持只做指定步骤或单独写培训手册。不区分简单／复杂项目。
 ---
 
-# 产品方案工作流总入口
+# 产品方案工作流 3.0
 
-规则正文在 [执行入口](references/entry.md)、[公共规则](../define-scope/references/workflow-routing.md)（唯一定义处）以及各阶段技能里。本文件只做路由和工具说明。
+## 在会话里开始
 
-## 每次开始
+接收用户本次的需求作为工作流输入，不要求复述需求、输入关键词或配置项目说明。只有收到实际消息后才工作。用户请求与业务无关时，不强套本工作流。
 
-1. 读 [执行入口](references/entry.md) 和公共规则。之后只加载当前阶段的 SKILL.md 和实际需要的引用文件。
-2. 规则优先级：用户在当前项目中的明确决定 ＞ 公共规则 ＞ 各阶段 SKILL ＞ references ＞ 方法论。
-3. 按公共规则第二节恢复或建立项目状态；问两问时，先问简单还是复杂，再问 0-1 还是存量优化。
+1. 先读取 [执行入口](references/entry.md) 和 [公共规则](../define-scope/references/workflow-routing.md)。
+2. 新项目先做启动卡；延续项目从项目文档恢复启动卡和各步骤最新结论。用户指定步骤时只补“涉及系统”“系统现状”并只做该步。
+3. 仅打开当前步骤的文档：【[调研](../research/SKILL.md)】【[范围](../define-scope/SKILL.md)】【[框架](../design-system-framework/SKILL.md)】【[初版方案](../design-initial-plan/SKILL.md)】【[原型](../build-prototype/SKILL.md)】【[PRD](../write-prd/SKILL.md)】；[培训手册](../write-training-manual/SKILL.md)以确认版 PRD 和截图为输入，可单独使用；[方法论](../b2b-methodologies/SKILL.md)按需读。
+4. 每步成果后按公共规则第五节给卡片；每步交付前按第十节自检。
 
-## 工具说明
+## 边界
 
-- **项目目录**：`projects/<系统名-需求简称>/`，项目状态写在 `00-项目记录.md`，各步骤产出按公共规则第六节命名；新建项目时可从 [`templates/`](../../templates/) 复制模板。
-- **图表**：Mermaid 写在 md 文件里；交付前运行 `node scripts/validate_mermaid.mjs <文档.md>`（首次先 `npm install`），方法见 [图表校验](../design-system-framework/references/diagram-validation.md)。
-- **HTML 原型**：从 [`templates/05-原型/index.html`](../../templates/05-原型/index.html) 起步，生成单文件，用浏览器实际打开、触发事件并截图核对。
-- **边界**：不读取、不显示秘密；未经授权不删除、覆盖、发送或发布；不安装定时任务。
+- 本仓库 `skills/` 是规则目录。文件和飞书工具只使用当前宿主实际可用的能力；不自动上传项目资料、不假报飞书写入成功。写入失败按公共规则第七节给写入失败卡片。
+- 不维护项目记录、确认记录或自检报告。项目状态就是项目文档里各步最新结论。

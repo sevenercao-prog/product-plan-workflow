@@ -1,101 +1,101 @@
 # 产品方案工作流（product-plan-workflow）
 
-> 面向 B 端产品经理的 AI 协作工作流：从业务调研到 HTML 原型与 PRD，每步一份 Markdown。
+> 面向 B 端产品经理的 AI 协作工作流：所有项目走同一条 0—6 步，一个项目一份项目文档。
 
 作者：毛友友
 
-
-一套面向 B 端产品经理的 AI 协作工作流：把一个业务需求，从业务调研一路推进到需求范围、系统框架／变化核对、初版方案、HTML 原型和 PRD，并可独立产出培训／操作手册。
-
-仓库主要由 Markdown 技能文件、模板和示例，以及一份给 Codex 用的规则文件 `AGENTS.md` 组成，另附一个可选的 Mermaid 校验脚本。不是插件，也不是 MCP server，不依赖任何在线文档或绘图服务。
+把一个业务需求从启动卡做到需求范围、系统框架、初版方案、原型和 PRD，也可以单独写培训／操作手册。仓库由技能文件、模板、示例和给 Codex 用的 `AGENTS.md` 组成，并附一份 Mermaid 校验脚本和一份 PRD 结构校验脚本。
 
 ## 适用场景
 
 - 中后台、管理系统类需求（列表、表单、弹窗、状态流转）。
-- 新建系统（0-1）和存量系统优化。
-- 希望 AI 按固定步骤推进、每步留下可审阅的 Markdown 文件，而不是一次性生成整份文档。
+- 系统现状为空的 0-1 新项目，以及已有系统的存量优化。0-1 还是存量，看启动卡里的系统现状有没有内容，不再单独提问。
 
-## 核心规则一览
+## 流程
 
-- **入口两问**：先问“简单项目还是复杂项目”，再问“0-1 新系统还是存量优化”，写进项目记录，跨会话沿用。
-- **简单**：需求范围 →（只问一次：跳过还是核对）变化核对 → 初版方案 → 原型 → PRD。
-- **复杂**：业务调研（九维）→ 需求范围（As-Is／To-Be／Gap）→ 系统框架（六部分）→ 初版方案 → 原型 → PRD。
-- **确认与推进**：单独确认不推进；“进入下一步”表示确认当前交付并推进；PRD 要用户说“确认通过”才算最终通过；保存文件不等于确认。
-- **不编造**：缺口统一标 `待确认-事实`、`待确认-决策`、`建议，待确认`。
-- **图**：一律用 Mermaid 写在 md 里；变化用 `classDef` 标红（新增／改动）、标灰虚线（删除），并配变化清单表。
-- **原型**：一律 HTML，单文件、自包含。
+不问「简单还是复杂」。
+
+| 步骤 | 名称 | 怎么走 |
+| --- | --- | --- |
+| 0 | 启动卡 | 新项目必做。背景、目标、涉及系统、系统现状、项目文档 |
+| 1 | 业务调研 | 视情况。关键事实缺口多、需要访谈回填时才做 |
+| 2 | 需求范围 | 必做。As-Is／To-Be／Gap，以及有依据的「本期不做」 |
+| 3 | 系统框架 | 视情况。流程、对象、状态、关系有变化，或无法判断，或 0-1 时做 |
+| 4 | 初版方案 | 必做。为画原型写清页面、字段、按钮去向和核心校验 |
+| 5 | 原型 | 必做。HTML、飞书画板，或两者 |
+| 6 | PRD | 必做。确认通过才算定稿 |
+
+培训／操作手册可以不走主流程，单独根据确认版 PRD 和截图来写。
+
+视情况的两步，由 AI 在上一步的「进入下一步」里写明「执行／跳过｜依据」。你可以直接改这个判定。
+
+## 项目文档放哪里
+
+这是公开模板，不强制使用某一个飞书账号或应用。
+
+- 启动卡里给了可写入的飞书文档链接：各步写入该文档对应的一级标题。只用你当前环境里可用的飞书工具和已授权身份。
+- 没有给飞书链接，或写入失败后你选择输出 Markdown：在当前会话的项目文件夹里维护一份 `项目文档.md`。各步仍是一级标题，再次修改时替换该标题下的全部内容。
+- 不另写项目记录、确认记录或自检报告。项目状态就是项目文档里各步的最新结论。
+- 飞书写入失败时，先只读核查失败原因，再给出三个选择：改写 `项目文档.md`、暂以对话中的结论为准、授权过期时续约后重写。不会自行反复重试，也不因此停住下一步。
+
+原型仍然单独选择 HTML、飞书画板，或两者。图默认画在飞书画板里；画板不可用时用 Mermaid 或 PlantUML 源码兜底，并标明画板未交付。
 
 ## 快速开始
 
-1. 把本仓库克隆或复制到你的工作目录（或把 `AGENTS.md` 和 `skills/` 放进你的项目仓库）。
-2. 用 Codex 打开该目录，Codex 会自动读取根目录的 `AGENTS.md`。
-3. 对 Codex 说：“我有一个产品需求：……”。它会先问你两个问题（简单／复杂，0-1／存量优化），然后在 `projects/<系统名-需求简称>/` 下按步骤产出文件。
-4. 每一步看完文件后，回复“确认”（只记录）或“进入下一步”（确认并推进），或直接提出修改。
-5. 其他支持 Agent Skills 的工具也可以直接读取 `skills/*/SKILL.md`；入口是 `skills/product-plan-workflow/SKILL.md`。
+1. 克隆本仓库，用 Codex 打开。Codex 会读取根目录的 `AGENTS.md`。
+2. 说：「我有一个产品需求：……」。它会先填启动卡，而不是先问项目复杂不复杂。
+3. 若要把正式产出放进飞书，把可写入的文档链接写进启动卡。没有链接时，结论写在当前文件夹的 `项目文档.md`。空表见 `templates/项目文档.md`。
+4. 每一步结束时，用卡片里的选项回答。选「进入下一步」才会确认当前版本并往下走；只说「确认」不会换步骤。
+5. 其他支持 Agent Skills 的工具从 `skills/product-plan-workflow/SKILL.md` 进入。自定义 Agent 配置见 `agents/product-plan-agent.toml`。
 
-## 在 Codex 中的用法
+单独做某一步时，直接说「只写 PRD」或「只做系统框架」。它只会补问涉及系统和系统现状，然后只做这一步。
 
-- 规则入口：`AGENTS.md` → `skills/product-plan-workflow/SKILL.md` → `skills/product-plan-workflow/references/entry.md` → 公共规则 `skills/define-scope/references/workflow-routing.md`。
-- 单独做某一步：直接说“帮我写 PRD”“只做变化核对”，Codex 会先补齐两问，再只做这一步。
-- 续接项目：说出项目目录名，Codex 从 `00-项目记录.md` 恢复状态。
+续接时打开原来的项目文档即可，不需要项目记录文件。
 
-## 目录说明
+## 目录
 
 ```text
 .
-├── README.md                 本说明
-├── AGENTS.md                 Codex 规则：入口、路由、产出约定、绝不做
-├── workflow.md               流程速览（给人看）
-├── KNOWN-LIMITATIONS.md      已知限制
-├── LICENSE                   MIT 许可证
-├── package.json              校验脚本的依赖声明（mermaid、jsdom）
+├── README.md
+├── AGENTS.md                 Codex 入口规则
+├── workflow.md               给人看的流程速览
+├── KNOWN-LIMITATIONS.md
+├── LICENSE                   MIT
+├── package.json
+├── agents/
+│   └── product-plan-agent.toml
 ├── scripts/
-│   └── validate_mermaid.mjs  Mermaid 语法校验脚本
-├── skills/                   各技能（SKILL.md + references/）
-│   ├── product-plan-workflow/      总入口与执行入口
-│   ├── research/                   业务调研（复杂）
-│   ├── define-scope/               需求范围；公共规则与回归检查在其 references/
-│   ├── design-system-framework/    系统框架／变化核对；Mermaid 变化标记约定
-│   ├── design-initial-plan/        初版方案
-│   ├── build-prototype/            HTML 原型
-│   ├── write-prd/                  PRD
-│   ├── b2b-methodologies/          B 端方法论参考（非阶段）
-│   └── write-training-manual/      培训／操作手册（独立扩展）
-├── templates/                各步骤 md 模板和 HTML 原型模板
-└── examples/                 虚构示例项目
+│   └── validate_mermaid.mjs
+├── skills/
+│   ├── product-plan-workflow/   总入口与执行入口
+│   ├── research/                业务调研（视情况）
+│   ├── define-scope/            需求范围；公共规则与回归检查
+│   ├── design-system-framework/ 系统框架（视情况）
+│   ├── design-initial-plan/     初版方案
+│   ├── build-prototype/         HTML 与飞书画板原型
+│   ├── write-prd/               PRD，含结构校验脚本
+│   ├── b2b-methodologies/       方法论参考，不是步骤
+│   └── write-training-manual/   培训／操作手册
+├── templates/
+│   ├── 项目文档.md
+│   └── index.html               HTML 原型起步文件
+└── examples/示例系统-报修优化/  虚构的单一项目文档示例
 ```
 
-## 项目产出约定
-
-每个项目一个目录 `projects/<系统名-需求简称>/`：
-
-| 文件 | 步骤 | 适用 |
-| --- | --- | --- |
-| `00-项目记录.md` | 项目状态、确认记录、证据 | 全部 |
-| `01-业务调研.md` | 业务调研 | 复杂 |
-| `02-需求范围.md` | 需求范围 | 全部 |
-| `03-变化核对.md` | 变化核对 | 简单（需要时） |
-| `03-系统框架.md` | 系统框架 | 复杂 |
-| `04-初版方案.md` | 初版方案 | 全部 |
-| `05-原型/index.html` | HTML 原型 | 全部 |
-| `06-PRD.md` | PRD | 全部 |
-| `培训手册.md` | 培训／操作手册 | 按需 |
-
-同一步骤再次输出时替换整个文件内容，不追加。正式文档不标版本、状态、日期和来源，这些只记在 `00-项目记录.md`。
-
-## Mermaid 校验
+## 校验
 
 需要 Node.js 18 及以上。
 
 ```bash
-npm install                      # 安装公开 npm 包 mermaid 和 jsdom
-node scripts/validate_mermaid.mjs templates/03-系统框架.md
-node scripts/validate_mermaid.mjs --require erDiagram,stateDiagram-v2 projects/<项目>/03-系统框架.md
+npm install
+node scripts/validate_mermaid.mjs --require flowchart,stateDiagram-v2 examples/示例系统-报修优化/项目文档.md
+python3 skills/write-prd/references/check_prd.py --help
 ```
 
-- 退出码 0：至少一张图且全部解析成功；1：有图语法失败；2：无图、空图、缺少 `--require` 指定的类型、缺依赖或未闭合的代码围栏。
-- 依赖装在别处时，用 `--deps <目录>` 指定包含 `node_modules` 的目录。
+- Mermaid 退出码 0：至少一张图且全部解析成功；1：有图语法失败；2：无图、空图、缺少 `--require` 指定的类型、缺依赖或未闭合的代码围栏。
+- 依赖装在别处时，加 `--deps <含 package.json 的目录>`。
+- PRD 结构脚本只检查需求标题，不检查业务对错。整份项目文档还含有其他一级标题，应先截出 PRD 再跑。
 
 ## 许可证
 
-MIT，作者毛友友，见 [LICENSE](LICENSE)。
+MIT，Copyright (c) 2026 毛友友。见 [LICENSE](LICENSE)。
