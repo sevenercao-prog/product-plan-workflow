@@ -1,0 +1,4 @@
+interface:
+  display_name: "初版方案"
+  short_description: "按列表/表单/弹窗定义页面、字段、按钮去向和核心校验，供原型使用"
+  default_prompt: "使用 $design-initial-plan：承接确认范围和适用框架结果；表单只列字段不写数据源；按钮写去向和核心校验；存量只写增量并列本期删除；写入项目飞书文档；交付前执行自检循环。"

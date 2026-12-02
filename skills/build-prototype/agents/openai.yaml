@@ -1,0 +1,4 @@
+interface:
+  display_name: "原型制作"
+  short_description: "先选 HTML、飞书画板或两者，自动调用共用与专用 UI 规范"
+  default_prompt: "使用 $build-prototype：按公共规则第九节确认 HTML、飞书画板或两者，合并补齐列表页路径；存量新增／调整标红、删除不显示；按共用和专用 UI 规范制作与验证，自检后交付，不自动推进。"

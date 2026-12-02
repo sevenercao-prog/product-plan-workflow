@@ -1,0 +1,4 @@
+interface:
+  display_name: "培训手册"
+  short_description: "基于确认版 PRD 和截图，按页面→操作写培训手册"
+  default_prompt: "使用 $write-training-manual：以确认版 PRD 为主、截图为辅；每个操作写谁来做、什么时候能做、怎么做、做完会怎样（系统自动的标 [系统自动]）、做不了的情况；条件翻成业务语言，报错文案照抄；缺口标 [待补充]。"

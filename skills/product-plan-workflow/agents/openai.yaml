@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品方案工作流"
+  short_description: "直接说需求，按统一的 0—6 步推进"
+  default_prompt: "使用 $product-plan-workflow：先完成启动卡，再按统一流程推进；视情况步骤给出执行／跳过及依据；有飞书文档链接就写入该文档，否则写入项目文件夹的项目文档.md。"

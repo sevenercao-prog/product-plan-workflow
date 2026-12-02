@@ -1,0 +1,4 @@
+interface:
+  display_name: "系统框架"
+  short_description: "视情况步骤：四项变化判定；有变化时设计并交付框架图"
+  default_prompt: "使用 $design-system-framework：先按流程、对象、状态、关系输出执行／跳过判定及依据；有变化时先设计再确认；图默认画飞书画板；存量新增／调整标红、删除不显示；自检后另加独立审查。"

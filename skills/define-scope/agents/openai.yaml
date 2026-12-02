@@ -1,0 +1,4 @@
+interface:
+  display_name: "需求范围"
+  short_description: "As-Is/To-Be/Gap＋本期不做；详略随改动量"
+  default_prompt: "使用 $define-scope：承接启动卡和调研结论，系统现状为空写当前业务做法和全部新建差距，有内容先核对现状只写增量；逐条给出本期不做及依据；交付前执行自检循环。"
